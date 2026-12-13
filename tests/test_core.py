@@ -25,6 +25,17 @@ class SortWordsTest(unittest.TestCase):
         self.assertEqual(sort_words([]), [])
 
 
+class ReverseSortTextTest(unittest.TestCase):
+    def test_reverse_mixed_lengths(self):
+        self.assertEqual(
+            sort_text("Host web1 User deploy HostName", reverse=True),
+            ["HostName", "deploy", "web1", "User", "Host"],
+        )
+
+    def test_reverse_empty(self):
+        self.assertEqual(sort_text("", reverse=True), [])
+
+
 class SortTextTest(unittest.TestCase):
     def test_end_to_end(self):
         self.assertEqual(sort_text("Host web1 User deploy"), ["Host", "User", "web1", "deploy"])
